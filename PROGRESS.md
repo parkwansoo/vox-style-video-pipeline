@@ -5242,3 +5242,35 @@ clone-voice 백엔드는 2026-09-24부터 `gemini-3.8-flash-tts`로 합성한다
   다만 28번 기준(1.3배속 0.167초/음절)은 무음 압축 **후** 값이라 쉼 패턴 차이를
   반영하지 못한다. 그래서 바로 고치지 않고 다음 편 첫 합성 때 대조하도록 TODO에
   한 줄 남겼다.
+
+## 2026-11-24 (51) — 맥미니 이관 마무리: 주소 변경 커밋, 실행 환경 재구성, 동작 확인
+
+맥북에서 맥미니로 옮겼다(볼트 세션 지시, 박완수 승인). 저장소는 2TB 외장 SSD
+`/Volumes/WS_DATA/my-folder/…`로, TTS 이미지는 `/Volumes/WS_DATA/shared-tools/TTS/`로
+옮겨졌다. 가상환경과 `node_modules`는 옮기지 않았다.
+
+- **주소 변경 커밋 `7328093`**: 이관 전 상태(3c92aed, 변경 없음)와 대조하니 추적 파일
+  변경은 `ensure_tts.sh`의 이미지 경로 한 줄뿐이었다. 볼트 세션의 치환 결과를 그대로
+  커밋했다. `.claude/settings.local.json`도 치환됐지만 git 밖이고 옛 주소 잔존 0건이다.
+- **`.venv`를 3.14.10으로 다시 만듦** (맥북은 3.13.3): 박완수 결정 「새 가상환경 기본은
+  3.14, 파이썬을 더 늘리지 않는다」를 따랐다. `python3`이 3.15.2를 가리키므로
+  `/opt/homebrew/bin/python3.14 -m venv .venv`로 직접 만들었다(`UV_PYTHON_DOWNLOADS=never`).
+  requirements.txt가 하한만 두므로 최신 판이 깔렸다(torch 2.15·numpy 2.5.5·pillow 13·
+  mlx 0.32.4·mlx-whisper 0.4.3). `pip check` 통과. 맥북 판과는 비교할 수 없다(옮기지 않음).
+- **`subtitler/` 의존성 복원**: `npm ci`(잠금 파일 그대로, 349개). npm 11.20이 esbuild
+  postinstall을 막았지만(`allowScripts`) esbuild 변환은 정상 동작해 손대지 않았다.
+- **확인 결과** (전부 통과):
+  - `selftest_refs.py` 10개 조합 통과. 스크립트 26개 3.14 문법 검사 오류·경고 0건, 주요 10개 `--help` 정상
+  - 브이지샷 편에 `check_freshness.py` 통과, `check_audio_dup.py` 16컷(manifest 16컷과 일치) 중복 없음
+  - 로컬 Whisper(MLX, 모델 캐시 있음) 오프라인 전사 3.7초, 마지막 단어 끝 45.38초가 기존 words.json과 같음
+  - `npm run lint`(eslint+tsc) 통과. 같은 편 앞 3초를 임시 폴더에서 자막 렌더 → 6.4초, 프레임 0.7·2.2초에서 본문 자막·훅 문구 확인.
+    렌더 브라우저는 맥북에서 복사된 저장소 루트 `.remotion/`을 그대로 썼다
+  - `ensure_tts.sh`: 새 주소로 이미지를 붙이고 백엔드가 약 2초 만에 떴다. `tts.py --list-voices`로
+    음색 30종 조회(합성 없음). 확인 뒤 백엔드 프로세스를 끄고 이미지를 뗐다
+- **한글 파일 이름**: `output/`·`styles/`에 분해형 이름 25개가 있다(맥북과 같은지는 대조 못 함).
+  폴더 목록의 이름을 글자로 비교하는 코드는 `add_disclaimer.py` 한 곳이고 이미 NFC로 맞춰 비교한다.
+- **맥미니에서 달라진 것** (동작은 전부 됨): ① `hdiutil` 붙이기·떼기에 deprecated 경고
+  ② `python3`=3.15.2라 SKILL.md:59의 venv 명령을 그대로 쓰면 3.15가 된다
+  ③ PATH의 ffmpeg는 `ffmpeg-full` 9.1(기본 Homebrew ffmpeg 9.1엔 drawtext·libass가 없지만
+  스크립트는 둘 다 안 쓴다) ④ node는 `~/.local/bin/node` v26.9.0이 먼저 잡힌다
+  ⑤ 오류 문구 5곳이 아직 옛 SSD 이름 「Samsung_T5」를 가리킨다. ①②⑤는 TODO에 적었다(②⑤는 사용자 결정 대기).
