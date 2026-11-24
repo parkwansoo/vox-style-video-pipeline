@@ -5,7 +5,7 @@
 set -u
 export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
-IMG="/Volumes/Samsung_T5/AI/TTS/clonevoice.sparseimage"
+IMG="/Volumes/WS_DATA/shared-tools/TTS/clonevoice.sparseimage"
 VOL="/Volumes/CloneVoiceTTS"
 REPO="$VOL/clone-voice"
 PORT="${BACKEND_PORT:-8930}"
