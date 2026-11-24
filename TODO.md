@@ -1,7 +1,6 @@
 # 백로그
 
 ## 대기
-- [ ] 2026-11-24 **[사용자 결정] 옛 가상환경 `.venv-homebrew-20261124/`(1.4G, Homebrew 3.14.10 바탕) 삭제** — uv 3.14.10 바탕 새 `.venv`로 시험이 다 통과했다(패키지 60개 판까지 같음, Whisper·팔레트 결과도 옛 환경과 같음). 되돌릴 때를 위해 이름만 바꿔 두었다. 물을 것: 지워도 되는지. 지우면 `.git/info/exclude`에 넣은 같은 이름 줄도 뺀다 — PROGRESS 2026-11-24 (52)
 - [ ] 2026-11-24 **`hdiutil attach/detach`가 맥미니 macOS에서 「deprecated」 경고를 낸다** — 동작은 정상(붙이기·떼기 성공, 11-24 오후 재확인 때도 같음). 경고 문구는 `diskutil image attach`·`diskutil eject`를 쓰라고 한다. 20번 `ensure-tts.sh`에서 옮겨 온 스크립트라 **20번과 같이 바꾼다**(볼트 세션 판정 11-24 — 이번에는 두기로 함). 꺼낼 때: 20번이 ensure-tts.sh를 바꿀 때, hdiutil이 실제로 실패할 때, 또는 다음에 ensure_tts.sh를 고칠 때. 같이 볼 것: 이미지가 없을 때 문구가 「SSD_NOT_CONNECTED」인데, 저장소도 같은 SSD(WS_DATA)에 있어서 실제로는 이미지가 옮겨지거나 없어졌을 때만 뜬다 — `.claude/skills/vox-video/scripts/ensure_tts.sh:20-28`, PROGRESS 2026-11-24 (51)·(52)
 - [ ] 2026-10-27 **[관찰 대기] Gemini TTS 3.8 전환 뒤 음절당 초 기준(1.3배속 0.167) 재확인** — clone-voice 백엔드가 2026-09-24부터 `gemini-3.8-flash-tts`로 합성하는데, 28번은 전환 뒤 합성 기록이 없다. 20번에서 같은 대본 5개를 3.8로 다시 합성해 보니 원속 발화 속도는 3.1과 같았다(1.3배속 환산 평균 6.04 대 6.05자/초, 20번 `data/tts-calibration.jsonl`, 20번 커밋 df75d6b). 다만 28번 기준은 **무음 압축 후** 값이라 3.8의 쉼 패턴이 다르면 어긋날 수 있다. 다음 편 첫 합성 때 `silence_compression` 요약과 실측 초/음절을 SKILL.md 분량표와 대조한다(「무음 압축 E2E 검증」 항목과 같은 편에서 처리) — `.claude/skills/vox-video/SKILL.md:125`, `.claude/skills/vox-video/scripts/tts.py`
 - [ ] 2026-09-03 **export_ratios pad 단계가 1프레임 지연을 만들 수 있다** — 테스트1 빌드에서 4비율 출력이 소스보다 정확히 1프레임(42ms) 늦음(출력@25.0=소스@25.0−1f PSNR 39.5, 0f는 19.5). 직전 빌드는 0f 일치. `pad_ratio`의 `fps=` 필터가 소스 pts 위상에 따라 앞 프레임을 집는 것으로 추정. 재현 조건(소스 첫 pts) 확인 후 `setpts=PTS-STARTPTS` 선행 또는 verify 메시지에 "N프레임 지연" 진단 추가 — `.claude/skills/vox-video/scripts/export_ratios.py:158,178,196`, PROGRESS 2026-09-03 (46)
@@ -130,6 +129,7 @@
 
 ## 완료
 
+- [x] 2026-11-24 **옛 가상환경 `.venv-homebrew-20261124/`(1.4G, Homebrew 3.14.10 바탕) 삭제** — 박완수가 승인하고 볼트 세션의 정리 스크립트(`/Volumes/WS_DATA/_이관/도구/맥미니-20261124/지우기-옛사본-20261124.sh`)를 직접 돌려 지웠다(17:25경, 같은 스크립트의 다른 대상 6곳도 함께 사라진 것을 확인). `.git/info/exclude`의 같은 이름 줄도 빠져 있어서, 남은 주석 한 줄만 지웠다 — PROGRESS 2026-11-24 (52)
 - [x] 2026-11-24 **옛 SSD 이름 「Samsung_T5」가 안내·오류 문구 5곳에 남아 있다** — 볼트 세션 판정(박완수가 전달 승인)으로 다섯 곳을 「외장 SSD(WS_DATA)」로 고쳤다. 동작은 바뀌지 않고 안내만 맞췄다 — `.claude/skills/vox-video/scripts/ensure_tts.sh:3,21`, `.claude/skills/vox-video/scripts/tts.py:11,79`, `.claude/skills/vox-video/SKILL.md:56`, PROGRESS 2026-11-24 (52)
 - [x] 2026-11-24 **SKILL.md의 가상환경 생성 명령이 맥미니에서는 3.15를 만든다** — 맥미니 파이썬 운영 기준(uv로만 관리)에 따라 `uv venv --python 3.14 && uv pip install -r requirements.lock.txt`로 바꿨다. 처음 물었던 Homebrew 3.14 안은 기준에서 버린 대안이다. 같은 명령을 README·style-sheet SKILL·tts.py 안내 문구에도 맞췄다 — `.claude/skills/vox-video/SKILL.md:59`, PROGRESS 2026-11-24 (52)
 - [x] 2026-08-26 **[구현 블로커] WP3·WP5 수용 기준을 현재 실물에 맞게 재설계** — codex 중단 두 건을 재검증(둘 다 정당, 설계 결함)하고 사용자 승인으로 해소: WP3은 치수 산술을 폐기하고 **비율 기반**(preflight.json `master_ratio` → `h=round(720×H/W)` 짝수화)으로 — clip16_end 반례(1124×1399인데 실제 패딩 720×900)와 픽셀 실측 불가(배경색=밴드색 오검출)까지 확인. WP5는 수치축을 **정면·비가림 컷 전용**(`--frontal` 선언)으로 한정, 수용 기준 19E PASS + 반려본 4 FAIL + 3장 sheet_only — PROGRESS 2026-08-26 (24), 설계서·작업지시 개정판
