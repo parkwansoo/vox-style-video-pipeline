@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Upload a local file to Kie.ai temp hosting and print its public URL.
 
-Usage: python3 upload.py <file>
+Usage: .venv/bin/python3 upload.py <file>
 Used once per run to host the style reference image, so later gen_image.py
 calls can pass --style-url instead of re-uploading every time.
 """

@@ -5274,3 +5274,62 @@ clone-voice 백엔드는 2026-09-24부터 `gemini-3.8-flash-tts`로 합성한다
   ③ PATH의 ffmpeg는 `ffmpeg-full` 9.1(기본 Homebrew ffmpeg 9.1엔 drawtext·libass가 없지만
   스크립트는 둘 다 안 쓴다) ④ node는 `~/.local/bin/node` v26.9.0이 먼저 잡힌다
   ⑤ 오류 문구 5곳이 아직 옛 SSD 이름 「Samsung_T5」를 가리킨다. ①②⑤는 TODO에 적었다(②⑤는 사용자 결정 대기).
+
+## 2026-11-24 (52) — 파이썬 운영 기준 반영: `.venv`를 uv 3.14.10 바탕으로, 판 잠금 파일 도입
+
+볼트 세션 지시(박완수가 전달 승인). 기준은 볼트 `90. 시스템 (System)/98. AI 운영 (AI Ops)/맥미니 파이썬 운영 기준.md`이다.
+파이썬은 uv 하나로 관리하고, 패키지는 프로젝트 `.venv`에만 두며, 맨 `python3`는 패키지 없는 uv 3.14다.
+
+- **`.venv`를 다시 만들었다.** (51)의 `.venv`는 Homebrew `/opt/homebrew/opt/python@3.14` 바탕이었다.
+  이것을 `.venv-homebrew-20261124/`로 이름만 바꿔 두었다. 삭제는 확인 뒤에 하고, 그동안
+  커밋되지 않게 `.git/info/exclude`에 넣었다. 새 것은 `uv venv --python 3.14.10 --managed-python .venv`로
+  만들었다. 바탕은 `~/.local/share/uv/python/cpython-3.14.10-macos-aarch64-none/bin/python3.14`이다.
+  이 저장소를 부르는 예약은 없다(LaunchAgents·헤르메스·crontab 참조 0건). 그래서 기준 7항의 예약 실행 확인은 대상이 없다.
+- **판 잠금은 두기로 했다 — `requirements.lock.txt`.**
+  - 이유 1: 맥북 `.venv`의 판은 어디에도 적혀 있지 않았다. 그래서 (51)에 「비교할 수 없다」고 적었다.
+    기록이 없으면 다음 기기 이전 때 같은 일이 되풀이된다.
+  - 이유 2(실측): 같은 입력을 8월 맥북 결과와 비교하면 판 차이만큼 결과가 움직인다.
+    Whisper 단어 경계는 99개 중 5개가 0.02초(최소 단위 한 칸) 달랐다. 팔레트는 7색 중 5색이
+    RGB 채널당 최대 2, 면적 비율 최대 0.004 달랐다. 반면 옛 환경과 새 환경끼리는 둘 다 완전히 같았다.
+    차이는 바탕 파이썬이 아니라 패키지 판(과 기계)에서 온다.
+  - 방법: `uv pip compile requirements.txt --python-version 3.14 -o requirements.lock.txt`.
+    결과 60개가 15:36에 깔린 판과 정확히 같음을 대조한 뒤, 새 `.venv`에 `uv pip sync`로 깔았다.
+    그래서 새 환경은 옛 환경과 판이 같고 바탕만 바뀌었다. `requirements.txt`는 사람이 고치는
+    하한 목록으로 그대로 둔다(기준 2항 「requirements.txt를 쓰는 프로젝트는 그대로」).
+    의존을 바꿀 때만 compile을 다시 돌린다(SKILL.md:59에 적음).
+  - 버린 안: `uv pip freeze` 출력을 그대로 잠금으로 쓰는 안. 판은 같지만 무엇이 무엇을 끌고
+    왔는지(via) 안 보이고, 다시 만드는 명령도 남지 않는다. `pyproject.toml`+`uv.lock` 전환은
+    기준이 기존 requirements 프로젝트는 그대로 두라고 해서 하지 않았다.
+  - 한계: 이 잠금은 macOS arm64·3.14 기준이다. mlx가 맥 전용이라 다른 플랫폼에서는 원래 돌지 않는다.
+- **`.python-version`(`3.14`)을 추가했다.** 기준 2항 「프로젝트 폴더에 `.python-version`과 `.venv`를 둔다」를 따랐다.
+- **고친 호출 줄**
+  - `SKILL.md:59`를 `uv venv --python 3.14 && uv pip install -r requirements.lock.txt`로 바꾸고,
+    잠금 파일을 다시 만드는 법 두 줄을 붙였다. uv로 만든 `.venv`에는 pip가 없어서
+    `.venv/bin/pip install`도 같이 바꿔야 했다
+  - 같은 명령으로 맞춘 곳: `style-sheet/SKILL.md:47`, `README.md`(Python 3.13→3.14, 설치 명령), `tts.py:202` 오류 안내
+  - 맨 `python3`로 패키지가 필요한 스크립트를 부르던 안내 6곳을 `.venv/bin/python3`로 바꿨다:
+    `extract_palette.py:16`(numpy·Pillow·scikit-learn), `gen_image.py:9`(Gemini 경로가 google-genai),
+    `make_review_xlsx.py:36`(openpyxl), `prepare_flow_jobs.py:15`(Pillow), `upload.py:4`(python-dotenv),
+    `pipeline-rules.md:159`(Pillow 크롭 예시)
+  - 그대로 둔 것: `make_sheet.py`·`assemble.py`·`flow_state.py`·`selftest_refs.py`의 `python3`.
+    표준 라이브러리만 쓴다 — 패키지 없는 맨 `python3`로 실제로 돌려 확인했다. shebang
+    `#!/usr/bin/env python3`도 그대로 뒀다. 실행 권한이 있는 스크립트가 0개이고 직접 실행하는 곳도 없다
+- **「Samsung_T5」 5곳을 「WS_DATA」로 고쳤다**(볼트 세션 판정, 안내 문구만): `ensure_tts.sh:3,21`, `tts.py:11,79`, `SKILL.md:56`.
+- **`hdiutil` 경고는 그대로 뒀다.** 20번과 같이 바꾸기로 하고 TODO 항목을 갱신했다.
+- **시험(새 `.venv`)** — 전부 통과
+  - 패키지 60개 판이 옛 환경과 같고 `uv pip check` 통과
+  - 스크립트 24개 `-W error` 컴파일 오류·경고 0건. 22개 `--help`는 정상이다. `upload.py`만
+    인자 파서가 없어 `--help`를 파일 이름으로 읽고 열기에서 멈췄다(원래 동작, import는 성공)
+  - `selftest_refs.py` 10개 조합, `make_review_xlsx.py --selftest` PASS
+  - 브이지샷 편: `check_freshness.py` 통과, `check_audio_dup.py` 16컷 중복 없음
+  - 로컬 Whisper 전사: 전사문이 같다. 99단어 중 94개가 완전히 같고 5개가 0.02초 차이,
+    마지막 단어 끝 45.38초는 같다. 옛 환경 결과와는 완전히 같다
+  - 팔레트 추출(mg-bodylab·mg-bodylab-vgshot, 13장): 수치는 위와 같다. 옛 환경 결과와는 완전히 같다
+  - `tts.py --list-voices`: `ensure_tts.sh`가 이미지를 붙이고 백엔드가 약 2초 만에 떴다.
+    음색 30종을 조회했다(합성 없음). 확인 뒤 백엔드를 끄고 이미지를 뗐다
+- **실수 한 건**: `--help` 일괄 실행 때 `measure_font_metrics.py`가 인자를 무시하고 실제로 측정해
+  `caption-font-metrics.json`을 다시 썼다. 내용이 커밋된 파일(08-04, 맥북)과 바이트까지 같아서
+  git 변경은 없다. 덕분에 새 환경의 Pillow 글꼴 측정 29종이 맥북 값과 같다는 것도 확인됐다.
+  다음부터 `--help` 일괄 실행은 argparse가 있는 스크립트에만 한다.
+- **지워도 되는 것**(확인 대기, TODO): `.venv-homebrew-20261124/` 1.4G.
+- 볼트 반영: 기준 노트 「옮길 것」의 28번 두 항목(가상환경 uv 바탕 전환, 설치 안내의 `python3 -m venv`)을 마쳤다 — 볼트 인계 파일 `20261124-160242-28-claude-1972`로 보냈다.

@@ -8,7 +8,7 @@ Pipeline: ensure_tts.sh(백엔드 자동 기동) → POST /api/tts → narration
 
 20_숏츠 자동화 프로젝트의 TTS 구성을 이식: Gemini 음색 이름(Charon, Kore 등)을
 백엔드 프로필 id로 자동 변환하고, 톤 프롬프트로 화자 성격을 지정한다.
-외장 SSD(Samsung_T5)의 clone-voice 백엔드(8930)를 경유한다. 우리 .env에는 키가
+외장 SSD(WS_DATA)의 clone-voice 백엔드(8930)를 경유한다. 우리 .env에는 키가
 필요 없지만, 백엔드는 model_id="gemini"를 받아 **Google Gemini TTS 클라우드**
 (gemini-3.8-flash-tts, 2026-09-24 3.1에서 전환 — 실제 모델은 백엔드의
 CLONE_VOICE_GEMINI_MODEL_ID가 정한다)로 합성한다 — 무료가 아니라 약 $0.014/분
@@ -76,7 +76,7 @@ def ensure_backend():
                        capture_output=True, text=True)
     print(r.stdout.strip(), file=sys.stderr)
     if r.returncode != 0:
-        sys.exit("TTS 백엔드 기동 실패: 외장 SSD(Samsung_T5) 연결을 확인하세요.\n"
+        sys.exit("TTS 백엔드 기동 실패: 외장 SSD(WS_DATA) 연결을 확인하세요.\n"
                  + (r.stdout + r.stderr).strip()[-300:])
 
 
@@ -199,7 +199,7 @@ def transcribe(audio_path, language):
         import mlx_whisper
     except ImportError:
         sys.exit("mlx-whisper가 없습니다. 프로젝트 루트에서 실행: "
-                 "python3 -m venv .venv && .venv/bin/pip install -r requirements.txt "
+                 "uv venv --python 3.14 && uv pip install -r requirements.lock.txt "
                  "(이 스크립트는 .venv/bin/python3 로 실행해야 합니다)")
     result = mlx_whisper.transcribe(
         str(audio_path),

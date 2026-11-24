@@ -78,15 +78,16 @@ echo "<스타일명>" > assets/ACTIVE_STYLE
 
 - **macOS + Apple Silicon** (MLX Whisper)
 - **ffmpeg**
-- **Python 3.13** + `requirements.txt`
+- **Python 3.14** ([uv](https://docs.astral.sh/uv/)로 설치·관리) + `requirements.lock.txt`
+  (`requirements.txt`에서 판을 고정해 만든 목록)
 - **Codex CLI** + ChatGPT 구독 로그인 (이미지 생성)
 - **clone-voice TTS 백엔드** — 외장 SSD에 설치된 로컬 웹앱을 자동 기동합니다.
   경로가 `scripts/ensure_tts.sh`에 하드코딩되어 있으니 환경에 맞게 고쳐야 합니다
 - **API 키**: `.env.example`을 `.env`로 복사해 채웁니다
 
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+uv venv --python 3.14
+uv pip install -r requirements.lock.txt
 cp .env.example .env    # 키 입력
 ```
 

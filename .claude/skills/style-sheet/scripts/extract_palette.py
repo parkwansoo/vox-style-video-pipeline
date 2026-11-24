@@ -13,7 +13,7 @@ Also reports, per colour:
               This is the signal behind rules like "red is reserved for strokes".
 
 Usage:
-  python3 extract_palette.py refs/*.png [--k 6] [--json out.json]
+  .venv/bin/python3 extract_palette.py refs/*.png [--k 6] [--json out.json]
 """
 import argparse
 import json

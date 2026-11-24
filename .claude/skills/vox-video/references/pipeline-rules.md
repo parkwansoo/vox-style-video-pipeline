@@ -156,7 +156,7 @@ AVOID: [해당 스타일의 AVOID 블록 그대로]
 ```bash
 # 마지막 프레임에서 제품 영역만 크롭 후 1.6배 확대
 ffmpeg -y -sseof -0.15 -i clipN.mp4 -frames:v 1 /tmp/last.png
-python3 -c "
+.venv/bin/python3 -c "
 from PIL import Image
 im=Image.open('/tmp/last.png'); w,h=im.size
 im.crop((0,int(h*0.25),int(w*0.55),h)).resize((int(w*0.55*1.6),int(h*0.75*1.6))).save('/tmp/zoom.png')"

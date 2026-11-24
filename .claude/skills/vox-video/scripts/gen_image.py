@@ -6,7 +6,7 @@ The style reference image is attached to the prompt; gpt-image-2 uses it as a
 style guide.
 
 Usage:
-  python3 gen_image.py --prompt-file prompt.txt --style-ref assets/style_reference.png --out clip1.png
+  .venv/bin/python3 gen_image.py --prompt-file prompt.txt --style-ref assets/style_reference.png --out clip1.png
 """
 import argparse
 import json

@@ -1,6 +1,6 @@
 #!/bin/bash
 # clone-voice TTS 백엔드(8930) 자동 기동 — tts.py가 음성 생성 전에 자동 호출한다.
-# 외장 SSD(Samsung_T5) 연결 전제. 이미 떠 있으면 즉시 종료.
+# 외장 SSD(WS_DATA) 연결 전제. 이미 떠 있으면 즉시 종료.
 # (20_숏츠 자동화 프로젝트의 ensure-tts.sh 이식)
 set -u
 export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
@@ -18,7 +18,7 @@ if ready; then echo "TTS 준비됨(${PORT}) — 이미 실행 중"; exit 0; fi
 
 # 2) SSD/이미지 확인
 if [ ! -f "$IMG" ]; then
-  echo "SSD_NOT_CONNECTED: 외장 SSD(Samsung_T5)가 연결돼 있지 않습니다. 연결 후 다시 시도하세요."
+  echo "SSD_NOT_CONNECTED: 외장 SSD(WS_DATA)가 연결돼 있지 않습니다. 연결 후 다시 시도하세요."
   exit 2
 fi
 

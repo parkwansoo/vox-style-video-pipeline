@@ -12,7 +12,7 @@ master_path로 함께 기록한다. 회수 크롭은 개별 이미지 치수가 
 preflight.json master_ratio를 정본으로 계산한다.
 
 Usage:
-  python3 prepare_flow_jobs.py \\
+  .venv/bin/python3 prepare_flow_jobs.py \\
     --run output/20260802-melasma-causes --chapter 1 \\
     --clip 1:6 2:6 3:6 4:6 5:4 6:4 7:4 8:4 9:4 \\
     --run-name run-v01

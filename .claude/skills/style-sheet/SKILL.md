@@ -44,7 +44,7 @@ assets/
   진행하되 confidence를 전반적으로 낮게 잡는다). 권장 2~8장
 - `codex login status`가 ChatGPT 로그인 상태인가 (시트 렌더에 필요)
 - `.venv`에 pillow·numpy·scikit-learn이 있는가
-  (없으면 `.venv/bin/pip install -r requirements.txt`)
+  (없으면 `uv pip install -r requirements.lock.txt` — uv로 만든 `.venv`에는 pip가 없다)
 - **`assets/`는 절대 덮어쓰지 않는다.** 새 스타일은 `styles/<이름>/`에만 만들고,
   활성 전환은 6단계에서 사용자 확인을 받은 뒤에 한다
 

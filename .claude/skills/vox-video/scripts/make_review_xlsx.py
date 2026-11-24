@@ -33,7 +33,7 @@
   정본이 바뀐 턴에 데이터 파일을 갱신하고 재실행한다 (scene-design.md,
   SKILL 8단계 동기화 게이트)
 
-자기 검증: `python3 make_review_xlsx.py --selftest`
+자기 검증: `.venv/bin/python3 make_review_xlsx.py --selftest`
 """
 import math
 from openpyxl import Workbook
