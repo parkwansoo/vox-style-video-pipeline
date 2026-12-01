@@ -1,5 +1,7 @@
 # 파이프라인 적용 규칙 (프롬프트 시스템 보충)
 
+**적용 범위** — 아래 서문의 Paper Diorama 정본, 1절 예시의 스타일 블록 A/B, 4절의 망점 컷아웃 표현, 5절의 블록 선택은 vox-collage에 적용한다. mg-bodylab의 시각 문법은 `prompt-standard.md`가 정본이다. 단일 장면 지시, 공인 보호 규칙, 동기화·검수·ref 운용은 각 항목의 조건에 따라 공통으로 적용한다.
+
 `image-prompt-guidelines.md`와 `video-prompt-guidelines.md`(Paper Diorama
 프롬프트 시스템)가 프롬프트 작성의 **정본**이다. 이 문서는 그 시스템을 이
 파이프라인(스타일 시트 입력 → 이미지 → 영상 → 나레이션 합본)에 적용할 때의

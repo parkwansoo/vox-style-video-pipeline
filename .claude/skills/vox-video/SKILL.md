@@ -104,6 +104,16 @@ AskUserQuestion 한 번으로 묶어 사용자에게 확인받는다** (2026-08-
    비율 변경 지시가 오면 실행 전에 **영향 자산부터 구분해 보고한다**
    (클립 이미지·영상만 해당 — 앵커·캐릭터 시트·스타일 시트는 비율 무관).
 
+### 스타일별 적용 범위
+
+1단계에서 확정한 스타일 이름을 아래 표와 정확히 대조한다. 편을 재개할 때는 그 편의 `style.txt`를 본다. 예전 편에 파일이 없으면 당시 계획과 스타일 시트를 대조한다.
+
+| 스타일 이름 | 계열 | 씬 설계·이미지·영상의 시각 문법 |
+|---|---|---|
+| `mg-bodylab`, `mg-bodylab-faceoil`, `mg-bodylab-vgshot` | mg-bodylab | 전환은 `references/zdf-grammar.md`, 이미지·영상 블록은 `references/prompt-standard.md` |
+| `vox-collage` | vox-collage | 이미지는 `references/image-prompt-guidelines.md`, 씬 연결과 영상은 `references/video-prompt-guidelines.md`의 §1 스타일 블록과 §6 Sequencing |
+| `mg-claystop` 및 표에 없는 스타일 | 전용 절차 미지정 | 공통 절차와 해당 스타일의 NOTES를 따른다. mg-claystop은 아직 마스터 시트가 없다(0단계). |
+
 이후 리서치와 스토리 설계:
 
 - 웹 검색으로 리서치한다: 최신 전개, 핵심 수치, 대립 구도, 왜 지금 중요한가.
@@ -281,6 +291,7 @@ AskUserQuestion 한 번으로 묶어 사용자에게 확인받는다** (2026-08-
   **제안 시점은 씬 설계가 전부 끝난 뒤 일괄로** (2026-08-18 사용자 지시) —
   계획 중간에 컷마다 전환 검토를 끼워 넣어 사고 흐름을 끊지 않는다. 후보는
   표시만 해뒀다가 편 수준 마무리 검수에서 엑셀·세션으로 모아 제안한다.
+- 씬 설계·클립 경계 3형·확정본 저장은 공통이다. 다음 항목에서 ZDF 기법 키 지정만 mg-bodylab 계열에 적용한다. vox-collage의 화면·전환은 1단계 표의 영상 가이드 §1·§6을 따른다.
 - **씬 설계는 `references/scene-design.md`의 8단계 절차와 체크리스트를
   씬마다 밟는다** (2026-08-13 도입). 화면·전환은 `references/zdf-grammar.md`
   의 기법 키로 지정하고, 클립 경계는 3형(원테이크 분배·체인·하드 컷)에서
@@ -339,6 +350,8 @@ Diorama 시스템)는 그 계열 스타일일 때만 읽는다 — mg-bodylab �
 `references/generation-craft.md`(충실도 예산·재시도 규율·엔딩 프로파일·
 두 프레임 작법·숏 사이즈 취약점)를 이미지·영상 프롬프트 작성 전에 읽는다 —
 클립6 인물 소실·clip8/9 3회 실패 같은 실측 사건들의 재발 방지책이다.
+
+아래 선택 블록 중 구슬 격자·표피·색소 눈금 원문은 mg-bodylab 계열의 피부 컷용이다. 첫 프레임에 변화 전 상태를 둔다는 D절의 기준은 첫 프레임 입력 방식에 따라 적용한다.
 
 `references/image-prompt-options.md`는 **선택 블록 모음**이다 — 기본 조립에는
 넣지 않으며, 아래 상황에 걸릴 때만 읽어 골라 붙인다. 세포·조직이 화면을
@@ -437,8 +450,11 @@ scene frame...`, `Create ONE 4:5 vertical scene frame...` 등
 
 **씬 설계가 있는 편은 영상 프롬프트의 근거도 씬 파일이다** — 영상 5필드
 (카메라 1개·시간 배분·종점 상태·금지 방향·트림 범위)를 영문으로 번역한다.
+다음 전환 키·골격은 mg-bodylab 계열에 적용한다. vox-collage는 1단계 표의 영상 가이드 §1·§6을 쓴다. 제작대장 확인은 공통이다.
 전환(카메라 비행·관통·인샷 변화)은 `references/zdf-grammar.md`의 키와
 프롬프트 골격을 쓴다. 생성 전 `제작대장.md`의 선행 조건을 확인한다.
+
+영상 가이드에서 Paper Diorama 블록(§1~6)을 조립하는 편은 vox-collage다. mg-bodylab은 5단계에서 읽은 `prompt-standard.md`의 「영상 프롬프트 구조」로 조립한다. 두 계열 모두 아래 필독 문서와 글자·제품 라벨 검수(영상 가이드 §7·§7.1)를 확인한다.
 
 `references/video-prompt-guidelines.md`(STYLE BLOCK → SHOT → AUDIO → AVOID
 4블록 시스템)와 `references/pipeline-rules.md`를 **반드시 읽고** 프롬프트를
@@ -460,6 +476,7 @@ resolve)과 재시도 규율(같은 결함 2번이면 프롬프트 재작성).
 
 - SHOT은 그 구간 나레이션이 말하는 내용을 시각화하고, 꼭 필요할 때만
   타임스탬프 큐를 넣는다 (계산법: pipeline-rules.md의 `+0.25s` 보정 참조).
+- 다음 항목의 배경·카메라 변화와 사용 횟수 상한은 기존 두 계열에서 유지한다. ALERT WASH 자체를 설계하는 기준은 vox-collage의 영상 가이드 §1·§6에 있다.
 - 클립마다 배경과 카메라 무브를 바꾸고, ALERT WASH는 영상 전체 1회만
   (video-prompt-guidelines.md의 Sequencing 규칙).
 - 영상 생성은 수 분 걸린다. 여러 클립을 병렬(백그라운드)로 돌리고 폴링한다.
