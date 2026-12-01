@@ -49,14 +49,17 @@
       대신: 전진·후퇴, 상하 이동, 스펙큘러 밴드, 소품 등장
 - [ ] AVOID에 `no view of the bottle's side or back face`,
       `no second or duplicate label` (10b 라벨 2장 사고)
-- [ ] **실루엣 방어 문구** — SPEC의 stocky squircle 서술을 헤더에 반복
+- [ ] **실루엣 방어 문구** — 그 제품 SPEC의 실루엣 서술을 헤더에 반복.
+      페이스오일 예: SPEC의 stocky squircle 서술
       (clip3에서 영상이 슬림 병으로 다시 그렸다)
-- [ ] **라벨 5행을 전부 넣었나** (`HEGI` / `JASMINE DROPS` /
+- [ ] **라벨 전 행을 SPEC 순서대로 넣었나** — 행 목록의 정본은 그 제품
+      SPEC의 PRODUCT 블록이다. 페이스오일 예: 라벨 5행 (`HEGI` / `JASMINE DROPS` /
       `BRIGHTENING FACE OIL` / `Jasmine oil CO2 + 6 Botanical oils` /
       `30 ml - 1.01 fl.oz`). 2026-08-13의 "4행 제거" 결정은 2026-08-14
       철회됐다 — 실물 라벨에 있는 문구다. 방어는 행 삭제가 아니라
       **정면 고정·회전 금지**(각도가 바뀌면 라벨이 재렌더돼 깨진다)와
       회수 시 크롭 확대 검수다. 제품이 작게 보이는 컷만 SPEC의 3행 폴백
+      (폴백이 정의된 SPEC만 — 2026-12-01 현재 faceoil뿐, vgshot은 없다)
 
 ### 매크로·프레이밍 고정 컷
 - [ ] `The camera does not move` + **프레이밍이 안 바뀐다는 서술**
